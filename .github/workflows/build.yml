@@ -11,15 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ARM toolchain & Qt4
+      - name: Install Qt4 and ARM toolchain
         run: |
+          sudo add-apt-repository -y ppa:rock-core/qt4
           sudo apt-get update
-          sudo apt-get install -y g++-arm-linux-gnueabi qt4-qmake libqt4-dev || true
+          sudo apt-get install -y qt4-qmake libqt4-dev g++ make g++-arm-linux-gnueabi
 
       - name: Compile
         run: |
-          echo "Для финальной линковки под i.MX508 подключите SDK Onyx Boox (arm-none-linux-gnueabi + Qt4 Embedded)."
-          qmake launcher.pro
+          qmake-qt4 launcher.pro
           make
 
       - name: Upload binary
