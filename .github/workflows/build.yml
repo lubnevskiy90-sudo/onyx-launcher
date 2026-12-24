@@ -1,0 +1,29 @@
+name: Build Onyx Launcher (ARM)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ARM toolchain & Qt4
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-arm-linux-gnueabi qt4-qmake libqt4-dev || true
+
+      - name: Compile
+        run: |
+          echo "Для финальной линковки под i.MX508 подключите SDK Onyx Boox (arm-none-linux-gnueabi + Qt4 Embedded)."
+          qmake launcher.pro
+          make
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: onyx_launcher
+          path: onyx_launcher
