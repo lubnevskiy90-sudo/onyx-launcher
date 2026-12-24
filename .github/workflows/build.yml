@@ -8,19 +8,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    container: ubuntu:18.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Qt4 and tools
+      - name: Compile in Ubuntu 18.04 (Qt4)
         run: |
-          apt-get update
-          apt-get install -y qt4-qmake libqt4-dev g++ make
-
-      - name: Compile
-        run: |
-          qmake launcher.pro
-          make
+          docker run --rm -v "$PWD":/src -w /src ubuntu:18.04 bash -c "
+            set -e
+            apt-get update
+            apt-get install -y qt4-qmake libqt4-dev g++ make
+            qmake launcher.pro
+            make
+          "
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
