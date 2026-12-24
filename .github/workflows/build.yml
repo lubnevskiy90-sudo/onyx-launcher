@@ -42,6 +42,7 @@ jobs:
                 -static \
                 -release \
                 -opensource -confirm-license \
+                -no-accessibility \
                 -no-qt3support -no-webkit -no-javascript-jit -no-script -no-scripttools \
                 -no-declarative -no-opengl -no-phonon -no-multimedia -no-audio-backend \
                 -no-xmlpatterns -no-svg -no-cups -no-nis -no-glib -no-dbus -no-openssl \
