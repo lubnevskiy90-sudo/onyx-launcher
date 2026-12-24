@@ -16,7 +16,6 @@ jobs:
           docker run --rm -v "$PWD":/src -w /src debian:stretch-slim bash -c "
             set -e
             sed -i 's|deb.debian.org|archive.debian.org|g; s|security.debian.org|archive.debian.org|g; /stretch-updates/d' /etc/apt/sources.list
-            dpkg --add-architecture armel
             apt-get -o Acquire::Check-Valid-Until=false update
             apt-get install -y --no-install-recommends \
               g++ \
@@ -28,8 +27,7 @@ jobs:
               tar \
               gzip \
               perl \
-              python \
-              libc6-dev:armel
+              python
 
             if [ ! -d /opt/qt-qws ]; then
               curl -L https://download.qt.io/archive/qt/4.8/4.8.7/qt-everywhere-opensource-src-4.8.7.tar.gz -o /tmp/qt.tar.gz
