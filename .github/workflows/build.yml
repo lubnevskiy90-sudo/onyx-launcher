@@ -31,6 +31,7 @@ jobs:
               QMAKE_AR='arm-linux-gnueabi-ar cqs' \
               QMAKE_OBJCOPY=arm-linux-gnueabi-objcopy \
               QMAKE_STRIP=arm-linux-gnueabi-strip \
+              QMAKE_LFLAGS+='-static-libstdc++ -static-libgcc' \
               launcher.pro
             make
             file onyx_launcher
