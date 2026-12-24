@@ -33,10 +33,12 @@ jobs:
               curl -L https://download.qt.io/archive/qt/4.8/4.8.7/qt-everywhere-opensource-src-4.8.7.tar.gz -o /tmp/qt.tar.gz
               tar -xzf /tmp/qt.tar.gz -C /tmp
               cd /tmp/qt-everywhere-opensource-src-4.8.7
+              sed -i 's/arm-linux-/arm-linux-gnueabi-/g' mkspecs/qws/linux-arm-g++/qmake.conf
               ./configure \
                 -prefix /opt/qt-qws \
                 -embedded arm \
                 -xplatform qws/linux-arm-g++ \
+                -little-endian \
                 -static \
                 -release \
                 -opensource -confirm-license \
