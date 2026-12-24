@@ -19,6 +19,7 @@ jobs:
             dpkg --add-architecture armel
             apt-get -o Acquire::Check-Valid-Until=false update
             apt-get install -y --no-install-recommends \
+              g++ \
               g++-arm-linux-gnueabi \
               make \
               file \
