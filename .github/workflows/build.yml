@@ -1,4 +1,4 @@
-name: Build Onyx Launcher (ARM)
+name: Build Onyx Launcher
 
 on:
   push:
@@ -8,18 +8,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    container: ubuntu:18.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Qt4 and ARM toolchain
+      - name: Install Qt4 and tools
         run: |
-          sudo add-apt-repository -y ppa:rock-core/qt4
-          sudo apt-get update
-          sudo apt-get install -y qt4-qmake libqt4-dev g++ make g++-arm-linux-gnueabi
+          apt-get update
+          apt-get install -y qt4-qmake libqt4-dev g++ make
 
       - name: Compile
         run: |
-          qmake-qt4 launcher.pro
+          qmake launcher.pro
           make
 
       - name: Upload binary
